@@ -149,7 +149,7 @@ void batch_destroy(struct batch* batch) {
   grpc_metadata_array_destroy(&batch->recv_trailing_metadata);
   grpc_slice_unref(batch->recv_status_details);
   grpc_slice_unref(batch->send_status_details);
-  zval_dtor(&batch->fci.function_name);
+  zval_ptr_dtor(&batch->fci.function_name);
   for (int i = 0; i < batch->op_num; i++) {
     if (batch->ops[i].op == GRPC_OP_SEND_MESSAGE) {
       grpc_byte_buffer_destroy(batch->ops[i].data.send_message.send_message);

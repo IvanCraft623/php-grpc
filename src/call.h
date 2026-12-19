@@ -37,7 +37,7 @@ PHP_GRPC_WRAP_OBJECT_END(wrapped_grpc_call)
 static inline wrapped_grpc_call
 *wrapped_grpc_call_from_obj(zend_object *obj) {
   return (wrapped_grpc_call*)((char*)(obj) -
-                              XtOffsetOf(wrapped_grpc_call, std));
+                              offsetof(wrapped_grpc_call, std));
 }
 
 /* Parses a grpc status code into a human readable code format */

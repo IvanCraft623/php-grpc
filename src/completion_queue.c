@@ -62,9 +62,9 @@ bool grpc_php_drain_next_queue(bool shutdown, gpr_timespec deadline TSRMLS_DC) {
         zend_call_function(&batch->fci, &batch->fcc);
 
         for (int i = 0; i < batch->fci.param_count; i++) {
-          zval_dtor(&params[i]);
+          zval_ptr_dtor(&params[i]);
         }
-        zval_dtor(&retval);
+        zval_ptr_dtor(&retval);
       }
 
       batch_destroy(batch);

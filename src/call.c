@@ -414,9 +414,9 @@ PHP_METHOD(Call, startBatch) {
     zend_call_function(&batch->fci, &batch->fcc);
 
     for (int i = 0; i < batch->fci.param_count; i++) {
-      zval_dtor(&params[i]);
+      zval_ptr_dtor(&params[i]);
     }
-    zval_dtor(&retval);
+    zval_ptr_dtor(&retval);
   } else {
     GRPC_G(storage).pending_batches++;
     batch = NULL;
